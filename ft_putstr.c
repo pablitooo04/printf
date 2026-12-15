@@ -6,22 +6,26 @@
 /*   By: pdauga <pdauga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 12:57:04 by pdauga            #+#    #+#             */
-/*   Updated: 2025/11/18 16:46:53 by pdauga           ###   ########.fr       */
+/*   Updated: 2025/11/19 11:00:35 by pdauga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putstr(const char *s)
+void	ft_putstr(const char *s, int *c)
 {
 	int	i;
 
 	i = 0;
 	if (!s)
+	{
+		ft_putstr("(null)", c);
 		return ;
+	}
 	while (s[i])
-        {
-            write(1, &s[i], 1);
+	{
+		write(1, &s[i], 1);
 		i++;
+		*c += 1;
 	}
 }

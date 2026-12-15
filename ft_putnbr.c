@@ -6,28 +6,32 @@
 /*   By: pdauga <pdauga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 12:57:21 by pdauga            #+#    #+#             */
-/*   Updated: 2025/11/18 12:58:55 by pdauga           ###   ########.fr       */
+/*   Updated: 2025/11/19 11:00:57 by pdauga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putnbr(int n)
+void	ft_putnbr(int n, int *counter)
 {
 	char	c;
 
+	c = '\0';
 	if (n == -2147483648)
 	{
 		write(1, "-2147483648", 11);
+		*counter += 11;
 		return ;
 	}
 	if (n < 0)
 	{
 		write(1, "-", 1);
+		*counter += 1;
 		n = -n;
 	}
 	if (n >= 10)
-		ft_putnbr(n / 10);
+		ft_putnbr(n / 10, counter);
 	c = n % 10 + '0';
 	write(1, &c, 1);
+	*counter += 1;
 }

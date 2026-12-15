@@ -6,13 +6,14 @@
 /*   By: pdauga <pdauga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 12:04:14 by pdauga            #+#    #+#             */
-/*   Updated: 2025/11/18 16:46:58 by pdauga           ###   ########.fr       */
+/*   Updated: 2025/11/19 11:00:42 by pdauga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putchar(char c)
+void	ft_putchar(char c, int *c1)
 {
 	write(1, &c, 1);
+	*c1 += 1;
 }
